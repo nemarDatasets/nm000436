@@ -49,6 +49,22 @@ treated hand, a wearable peripheral nerve stimulation therapy. Remifentanil was 
 - sourcedata/: P-Files (MAT header creation date set to day 01, HDF5 content unchanged), the Dryad README, and the root
   folder zip (analysis scripts, TETRAS scores, stimVbaseSPK.mat; member and MAT header dates set to day 01).
 
+## Corrections (version 1.0.3)
+These notes correct lines of the Contents section above (receipts `code/receipts/2026-10-22_units-na-voltagecalib.md`
+and `code/receipts/2026-10-30_vhdr-plain-git.md`).
+- Units: the channels `Ant`, `Cen` and `Pos` have units n/a in channels.tsv and in the BrainVision headers, not µV. The
+  release gives no unit for `raw` (Dryad README: '-'); the µV came from the axis label of the authors' figure code
+  (Figures_Paper.m), which plots `raw` unscaled. Each P-File cell also gives voltageCalib: Ant 0.02195717, Cen
+  0.02259168, Pos 0.02262028, the same in all 9 P-Files (Dryad README: 'Voltage calibration factor', unit '-'; not
+  applied here). The headers are plain text files in git since version 1.0.3 (the annexed ones said µV), and the `.eeg`
+  files are unchanged.
+- Trace offset: the mean of each 60 s trace is 4.9e-8..7.2e-4 against a standard deviation of 472..7285 (|mean| / std
+  <= 6.5e-7), in the undocumented unit of the stored values.
+- ADC grid: no trace is on the integer grid or on the voltageCalib grid. The authors' FHC reader (APMReadData.m) reads
+  .apm samples as integers and stores voltageCalib beside them without applying it, so .apm files do not store integer
+  samples times voltageCalib; the values are still not a scaled copy of the acquired samples.
+- Float32 rounding: relative <= 6e-8, absolute <= 0.002 in the unit of the stored values; no ADC step is documented.
+
 ## Source
 - Dryad: Cuong P. Luu, Jordan Ranum, Youngwon Youn, Jennifer L. Perrault, Bryan M. Krause, Matthew I. Banks, Laura Buyan-Dent, Kip A. Ludwig, Wendell B. Lake, Aaron J. Suminski. "Real-time VIM thalamus recordings during peripheral nerve stimulation treatment for essential
   tremor: DBS intraoperative dataset". doi:10.5061/dryad.cjsxksngp (CC0-1.0).
